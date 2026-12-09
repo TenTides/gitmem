@@ -7,21 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.11.5] - 2026-11-22
-
-The two Security items and the `--no-save-keys` note were contributed by Tyler (TenTides) in pull request #79.
-
-### Security
-
-- **An existing `config.json` and `license-cache.json` are tightened to owner-only (`0600`) when the gitmem server
-  starts**, on macOS and Linux. Until now a file written by an earlier version stayed readable by other accounts until
-  you ran `activate` or `deactivate` again, so an install that never re-runs `activate` kept the open file after
-  upgrading. A failure to change the mode is logged with the `chmod` command to run, and the server starts anyway.
-  Nothing changes on Windows.
-- **`migrate-root` creates the `config.json` it copies at `0600`**, whatever the mode of the file in the project
-  store, with the same bytes. It used to keep the source's mode, usually `0644`, and so left the copy readable by
-  other accounts.
-
 ### Added
 
 - **`GITMEM_LICENSE_URL` sends the license check through a gateway**, so the license key can stay in a gateway or
@@ -36,6 +21,21 @@ The two Security items and the `--no-save-keys` note were contributed by Tyler (
   that holds the real keys, with `activate --no-save-keys`: the paths and headers a gateway has to handle, why to set
   `GITMEM_SEARCH_MODE`, and that every gitmem process on a licensed machine sends the machine's own install id, since
   one machine is one activation.
+
+## [1.11.5] - 2026-11-22
+
+The two Security items and the `--no-save-keys` note were contributed by Tyler (TenTides) in pull request #79.
+
+### Security
+
+- **An existing `config.json` and `license-cache.json` are tightened to owner-only (`0600`) when the gitmem server
+  starts**, on macOS and Linux. Until now a file written by an earlier version stayed readable by other accounts until
+  you ran `activate` or `deactivate` again, so an install that never re-runs `activate` kept the open file after
+  upgrading. A failure to change the mode is logged with the `chmod` command to run, and the server starts anyway.
+  Nothing changes on Windows.
+- **`migrate-root` creates the `config.json` it copies at `0600`**, whatever the mode of the file in the project
+  store, with the same bytes. It used to keep the source's mode, usually `0644`, and so left the copy readable by
+  other accounts.
 
 ### Changed
 
